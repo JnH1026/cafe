@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="로스터리강릉, 바다 산책길에 들러 쉬어 가는 작은 카페. 메뉴와 영업시간을 확인하세요.">
+  <title>로스터리강릉</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="wordmark" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        로스터리강릉
+      </a>
+      <nav aria-label="페이지 메뉴">
+        <a href="#menu" data-heading-link>메뉴</a>
+        <a href="#visit">방문 안내</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section class="hero" aria-labelledby="cafe-name">
+      <div class="hero-copy">
+        <h1 id="cafe-name">로스터리강릉</h1>
+        <p>바다 산책길에 들러 쉬어 가는 작은 카페</p>
+        <a class="menu-button" href="#reservation" data-heading-link>예약 남기기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="hero-photo" src="images/cafe.jpg" alt="왼쪽에 큰 창문이 있고 나무 테이블과 좌석이 놓인 카페 내부" fetchpriority="high">
+    </section>
+
+    <div class="details">
+      <section class="menu" aria-labelledby="menu">
+        <h2 id="menu" tabindex="-1">커피 메뉴</h2>
+        <ul class="menu-list" role="list">
+          <li class="menu-card">
+            <button class="menu-photo" type="button" aria-label="아메리카노 사진 크게 보기" aria-haspopup="dialog" aria-controls="menu-preview">
+              <img src="images/menu1.jpg" alt="도자기 잔에 담긴 따뜻한 아메리카노" loading="lazy" decoding="async">
+            </button>
+            <div class="menu-card-copy">
+              <p class="menu-name">아메리카노</p>
+              <p class="menu-price">3,900원</p>
+            </div>
+          </li>
+          <li class="menu-card">
+            <button class="menu-photo" type="button" aria-label="콜드브루 사진 크게 보기" aria-haspopup="dialog" aria-controls="menu-preview">
+              <img src="images/menu2.jpg" alt="얼음과 함께 투명한 잔에 담긴 콜드브루" loading="lazy" decoding="async">
+            </button>
+            <div class="menu-card-copy">
+              <p class="menu-name">콜드브루</p>
+              <p class="menu-price">5,400원</p>
+            </div>
+          </li>
+          <li class="menu-card">
+            <button class="menu-photo" type="button" aria-label="핸드드립 사진 크게 보기" aria-haspopup="dialog" aria-controls="menu-preview">
+              <img src="images/menu3.jpg" alt="도자기 드리퍼와 유리 서버에 담긴 핸드드립 커피" loading="lazy" decoding="async">
+            </button>
+            <div class="menu-card-copy">
+              <p class="menu-name">핸드드립</p>
+              <p class="menu-price">8,500원</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="visit" id="visit" aria-labelledby="visit-heading">
+        <h2 id="visit-heading">방문 안내</h2>
+        <div class="visit-card">
+          <section class="visit-row">
+            <span class="visit-icon" aria-hidden="true"><span class="clock"></span></span>
+            <div>
+              <h3>영업시간</h3>
+              <p>평일 <time datetime="08:00">08:00</time>~<time datetime="16:00">16:00</time></p>
+              <p class="closed">토·일·공휴일은 쉼</p>
+            </div>
+          </section>
+          <section class="visit-row">
+            <span class="visit-icon" aria-hidden="true"><span class="pin"></span></span>
+            <div>
+              <h3>오시는 길</h3>
+              <p>바닷가 산책로 근처</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <section class="reservation" aria-labelledby="reservation">
+      <h2 id="reservation" tabindex="-1">메뉴 예약 메모</h2>
+      <div class="reservation-card">
+        <p class="reservation-help">메모는 이 브라우저에만 저장됩니다.</p>
+        <form class="reservation-form" novalidate>
+          <div>
+            <label for="reservation-nickname">별명 <span>(필수)</span></label>
+            <input id="reservation-nickname" name="nickname" autocomplete="nickname" required aria-describedby="nickname-error">
+            <p class="reservation-error" id="nickname-error"></p>
+          </div>
+          <div>
+            <label for="reservation-menu">메뉴 <span>(필수)</span></label>
+            <select id="reservation-menu" name="menu" required aria-describedby="reserved-menu-error">
+              <option value="">메뉴를 선택해 주세요</option>
+            </select>
+            <p class="reservation-error" id="reserved-menu-error"></p>
+          </div>
+          <div>
+            <label for="reservation-quantity">개수 <span>(필수)</span></label>
+            <input id="reservation-quantity" name="quantity" type="number" min="1" max="10" step="1" inputmode="numeric" required aria-describedby="quantity-error">
+            <p class="reservation-error" id="quantity-error"></p>
+          </div>
+          <div>
+            <label for="reservation-time">찾을 시간 <span>(선택)</span></label>
+            <input id="reservation-time" name="pickupTime" type="time" aria-describedby="time-error">
+            <p class="reservation-error" id="time-error"></p>
+          </div>
+          <div class="reservation-actions">
+            <button class="reservation-save" type="submit">저장</button>
+            <button class="reservation-action reservation-cancel" type="button" hidden>고치기 취소</button>
+          </div>
+        </form>
+        <p class="reservation-status" role="status"></p>
+        <ul class="reservation-list" role="list" aria-label="저장한 예약 메모"></ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="menu-preview" id="menu-preview" aria-labelledby="preview-name" aria-describedby="preview-price">
+    <div class="menu-preview-header">
+      <div>
+        <h2 class="menu-name" id="preview-name"></h2>
+        <p class="menu-price" id="preview-price"></p>
+      </div>
+      <form method="dialog">
+        <button class="menu-preview-close" type="submit" autofocus>닫기</button>
+      </form>
+    </div>
+    <img class="menu-preview-image" src="images/menu1.jpg" alt="">
+  </dialog>
+</body>
+</html>
